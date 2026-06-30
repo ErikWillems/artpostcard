@@ -1,0 +1,77 @@
+body {
+  font-family: "Open Sans", sans-serif;
+  min-height: 100vh;
+
+  padding-top: 40px;
+}
+
+.postcard-container {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.postcard {
+  width: 420px;
+  aspect-ratio: 3 / 2;
+
+  perspective: 1600px;
+
+  cursor: pointer;
+}
+
+.postcard-inner {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+}
+
+.postcard.flipped .postcard-inner {
+  transform: rotateY(180deg);
+}
+
+.postcard-face {
+  position: absolute;
+
+  width: 100%;
+  height: 100%;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f1ec;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.postcard-back {
+  transform: rotateY(180deg);
+}
+
+.postcard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.postcard:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 900px) {
+  .postcard {
+    width: min(90vw, 420px);
+  }
+
+  .postcard-container {
+    gap: 24px;
+  }
+}
